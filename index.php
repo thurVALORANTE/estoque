@@ -1,14 +1,16 @@
 <?php
 require_once __DIR__ . '/includes/init.php';
 
+exigir_login();
+
 $produtos = $pdo->query('SELECT * FROM produtos ORDER BY nome')->fetchAll();
 
-$titulo = 'produtos';
+$titulo = 'Produtos';
 
 require_once __DIR__ . '/includes/header.php';
 ?>
 
-<h2>Essa é a página inicial </h2>
+<h2>Essa é a página inicial</h2>
 
 <?php if (!$produtos): ?>
     <p>Nenhum produto cadastrado. <a href="produto.php">Cadastre o primeiro</a>.</p>
@@ -24,7 +26,7 @@ require_once __DIR__ . '/includes/header.php';
         <?php foreach ($produtos as $p): ?>
             <?php $baixo = $p['quantidade'] < $p['estoque_minimo']; ?>
             <tr class="<?= $baixo ? 'baixo' : '' ?>">
-                <td><?= ($p['nome']) ?></td>
+                <td><?= e($p['nome']) ?></td>
                 <td>R$ <?= number_format((float) $p['preco'], 2, ',', '.') ?></td>
                 <td><?= e($p['quantidade']) ?><?= $baixo ? ' (estoque baixo)' : '' ?></td>
                 <td><?= e($p['estoque_minimo']) ?></td>
@@ -33,7 +35,7 @@ require_once __DIR__ . '/includes/header.php';
                     <a href="produto.php?id=<?= e($p['id']) ?>">Editar</a>
                     <form method="post" action="excluir.php"
                           onsubmit="return confirm('Excluir o produto e todo o histórico dele?')">
-                        <?= e(campo_csrf()) ?>
+                        <?= campo_csrf() ?>
                         <input type="hidden" name="id" value="<?= e($p['id']) ?>">
                         <button type="submit" class="perigo">Excluir</button>
                     </form>
@@ -44,5 +46,5 @@ require_once __DIR__ . '/includes/header.php';
 <?php endif; ?>
 
 <?php
-require_once __DIR__ . '/includes/footer.php';
+require_once __DIR__ . '/includes/footer.php'
 ?>
